@@ -6,7 +6,7 @@
   "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
   "today_source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
   "today_marker_found": true,
-  "updated_at": "2026-12-13T03:14:33.189705+09:00",
+  "updated_at": "2026-12-13T18:10:16.440078+09:00",
   "campaigns": [
     {
       "title": "ボーナスストアPlus 優良ストアでさらに+3%",
@@ -231,7 +231,7 @@
       "partial": 0,
       "bad": 0,
       "campaigns": 8,
-      "stores": 253596,
+      "stores": 253656,
       "categories": 2000,
       "count_warnings": 0,
       "campaign_dates": 33,
@@ -240,7 +240,7 @@
       "today_campaign_marker_found": true,
       "bonus_rate_caps": 2,
       "bonus_rate_cap_errors": 0,
-      "elapsed_seconds": 230.0,
+      "elapsed_seconds": 220.1,
       "concurrency": 6,
       "category_audit_issues": 0,
       "multi_rate_conflicts": 0,
