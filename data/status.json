@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "0.8.0",
-  "last_attempt_at": "2026-12-17T18:52:59.370667+09:00",
+  "last_attempt_at": "2026-12-18T04:49:13.067689+09:00",
   "last_attempt_ok": false,
   "last_attempt_exit_code": 2,
   "message": "最新更新失敗: Guide fetch/parser reported errors; Official campaign schedule source reported errors",
@@ -14,7 +14,7 @@
     "ok": 40,
     "partial": 0,
     "bad": 0,
-    "campaigns": 5,
+    "campaigns": 6,
     "stores": 219928,
     "categories": 2000,
     "count_warnings": 0,
@@ -24,13 +24,13 @@
     "today_campaign_marker_found": false,
     "bonus_rate_caps": 2,
     "bonus_rate_cap_errors": 0,
-    "elapsed_seconds": 252.3,
+    "elapsed_seconds": 258.2,
     "concurrency": 6,
     "category_audit_issues": 0,
     "multi_rate_conflicts": 0,
-    "recovered_days": 0,
-    "recovery_attempts": 0
+    "recovered_days": 1,
+    "recovery_attempts": 2
   },
-  "attempt_source_updated_at": "2026-12-17T18:48:43.648493+09:00",
+  "attempt_source_updated_at": "2026-12-18T04:44:50.658826+09:00",
   "last_good_updated_at": "2026-12-15T04:13:08.746475+09:00"
 }
