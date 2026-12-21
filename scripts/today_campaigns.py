@@ -55,6 +55,21 @@ def merge_today_campaigns(existing:list[dict],today_rows:list[dict]):
     out=[x for x in out if x.get('dates')];out.sort(key=lambda x:(x['dates'][0],x.get('title','')));return out
 
 
+def daily_only_layout(text: str) -> bool:
+    """Accept an empty daily slot only inside a complete, known bonus page."""
+    lines = [clean(x) for x in text.splitlines() if clean(x)]
+    if '本日開催' in lines or '開催中のボーナス' not in lines:
+        return False
+    section = lines[lines.index('開催中のボーナス') + 1:]
+    if not section or section[0] != '毎日開催':
+        return False
+    for i, line in enumerate(section[1:20], 1):
+        if norm(line) == norm('ボーナスストアPlus'):
+            return any('付与上限' in x and '対象ストア' in x
+                       for x in section[i+1:i+6])
+    return False
+
+
 async def collect_today_campaigns(page,reference:date|None=None):
     result={'source':DAILYBONUS_URL,'campaigns':[],'errors':[],'marker_found':False}
     try:
@@ -62,6 +77,6 @@ async def collect_today_campaigns(page,reference:date|None=None):
         if resp and resp.status>=400:raise RuntimeError(f'HTTP {resp.status}')
         await page.wait_for_timeout(500);body=await page.locator('body').inner_text(timeout=15000)
         rows,marker=parse_today_campaigns(body,reference);result['campaigns']=rows;result['marker_found']=marker
-        if not marker:raise RuntimeError('Official daily bonus page did not expose the 本日開催 section')
+        if not marker and not daily_only_layout(body):raise RuntimeError('Official daily bonus page did not expose the 本日開催 section')
     except Exception as e:result['errors'].append({'message':clean(repr(e))[:500]})
     return result

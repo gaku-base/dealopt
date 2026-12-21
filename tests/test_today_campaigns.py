@@ -66,3 +66,28 @@ def test_merge_deduplicates_same_day_campaign():
     happy=[x for x in rows if x['title']=='ハッピー24アワー']
     assert len(happy)==1 and happy[0]['dates']==['2026-08-19']
     assert any('付与上限2,000円相当' in x for x in happy[0]['conditions'])
+
+
+def test_daily_only_page_and_incomplete_variants():
+    import asyncio
+    body = """開催中のボーナス
+毎日開催
+PayPayカードで毎日最大5%
++5%
+ボーナスストアPlus
++4%or+9%
+対象ストア限定 付与上限あり 要エントリー"""
+
+    class Page:
+        async def goto(self, *args, **kwargs): return None
+        async def wait_for_timeout(self, *args): pass
+        def locator(self, selector): return self
+        async def inner_text(self, **kwargs): return self.text
+
+    page = Page()
+    page.text = body
+    result = asyncio.run(m.collect_today_campaigns(page))
+    assert not result['errors'] and not result['campaigns']
+    assert result['marker_found'] is False
+    for page.text in ('', body.rsplit('\n', 1)[0], body.replace('毎日開催', '別の企画\n毎日開催')):
+        assert asyncio.run(m.collect_today_campaigns(page))['errors']
