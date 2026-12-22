@@ -6,7 +6,7 @@
   "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
   "today_source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
   "today_marker_found": true,
-  "updated_at": "2026-12-22T19:16:07.119846+09:00",
+  "updated_at": "2026-12-23T05:55:28.069919+09:00",
   "campaigns": [
     {
       "title": "ボーナスストアPlus 優良ストアでさらに+3%",
@@ -40,7 +40,8 @@
         "注文3,000円～",
         "付与上限5,000円相当",
         "要エントリー",
-        "対象ストア限定"
+        "対象ストア限定",
+        "要エントリー 対象ストア限定 注文3,000円～ 付与上限5,000円相当"
       ],
       "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
       "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/bsplus/",
@@ -48,7 +49,8 @@
       "target_store_limited": true,
       "eligibility_rule": "preferred_bonus_store",
       "rankable": true,
-      "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/"
+      "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
+      "same_day_discovery": true
     },
     {
       "title": "ボーナスストアPlusでさらに+2%",
@@ -82,7 +84,8 @@
         "注文3,000円～",
         "付与上限5,000円相当",
         "要エントリー",
-        "対象ストア限定"
+        "対象ストア限定",
+        "要エントリー 対象ストア限定 注文3,000円～ 付与上限5,000円相当"
       ],
       "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
       "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/bsplus/",
@@ -90,31 +93,7 @@
       "target_store_limited": true,
       "eligibility_rule": "bonus_plus_member",
       "rankable": true,
-      "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/"
-    },
-    {
-      "title": "ヤフショ感謝デー",
-      "rate": 5.0,
-      "rate_label": "最大+5%",
-      "is_max": true,
-      "is_total": false,
-      "informational": false,
-      "dates": [
-        "2026-12-22",
-        "2027-01-11",
-        "2027-01-22",
-        "2027-02-11",
-        "2027-02-22"
-      ],
-      "conditions": [
-        "要エントリー シルバー+4%・ゴールド+5% 対象ストア限定 付与上限1000円相当"
-      ],
-      "source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
-      "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/pointrank/",
-      "period": "開催期間：2027/2/22 0:00～2027/2/22 23:59",
-      "target_store_limited": true,
-      "eligibility_rule": "campaign_target_store",
-      "rankable": true,
+      "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
       "same_day_discovery": true
     },
     {
@@ -160,6 +139,27 @@
       "target_store_limited": true,
       "eligibility_rule": "campaign_target_store",
       "rankable": true
+    },
+    {
+      "title": "ヤフショ感謝デー",
+      "rate": 5.0,
+      "rate_label": "最大+5%",
+      "is_max": true,
+      "is_total": false,
+      "informational": false,
+      "dates": [
+        "2027-01-11",
+        "2027-01-22",
+        "2027-02-11",
+        "2027-02-22"
+      ],
+      "conditions": [],
+      "source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
+      "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/pointrank/",
+      "period": "開催期間：2027/2/22 0:00～2027/2/22 23:59",
+      "target_store_limited": true,
+      "eligibility_rule": "campaign_target_store",
+      "rankable": true
     }
   ],
   "errors": [],
@@ -175,13 +175,13 @@
       "stores": 224153,
       "categories": 2000,
       "count_warnings": 0,
-      "campaign_dates": 29,
+      "campaign_dates": 28,
       "informational_campaigns": 0,
-      "today_campaigns": 1,
+      "today_campaigns": 2,
       "today_campaign_marker_found": true,
       "bonus_rate_caps": 2,
       "bonus_rate_cap_errors": 0,
-      "elapsed_seconds": 234.6,
+      "elapsed_seconds": 237.4,
       "concurrency": 6,
       "category_audit_issues": 0,
       "multi_rate_conflicts": 0,
