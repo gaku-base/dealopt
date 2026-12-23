@@ -5,8 +5,8 @@
   "fallback_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
   "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
   "today_source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
-  "today_marker_found": true,
-  "updated_at": "2026-12-23T10:28:08.474371+09:00",
+  "today_marker_found": false,
+  "updated_at": "2026-12-24T05:45:10.987770+09:00",
   "campaigns": [
     {
       "title": "ボーナスストアPlus 優良ストアでさらに+3%",
@@ -40,8 +40,7 @@
         "注文3,000円～",
         "付与上限5,000円相当",
         "要エントリー",
-        "対象ストア限定",
-        "要エントリー 対象ストア限定 注文3,000円～ 付与上限5,000円相当"
+        "対象ストア限定"
       ],
       "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
       "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/bsplus/",
@@ -49,8 +48,7 @@
       "target_store_limited": true,
       "eligibility_rule": "preferred_bonus_store",
       "rankable": true,
-      "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
-      "same_day_discovery": true
+      "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/"
     },
     {
       "title": "ボーナスストアPlusでさらに+2%",
@@ -84,8 +82,7 @@
         "注文3,000円～",
         "付与上限5,000円相当",
         "要エントリー",
-        "対象ストア限定",
-        "要エントリー 対象ストア限定 注文3,000円～ 付与上限5,000円相当"
+        "対象ストア限定"
       ],
       "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
       "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/bsplus/",
@@ -93,8 +90,7 @@
       "target_store_limited": true,
       "eligibility_rule": "bonus_plus_member",
       "rankable": true,
-      "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
-      "same_day_discovery": true
+      "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/"
     },
     {
       "title": "5のつく日",
@@ -128,7 +124,8 @@
         "2027-01-03",
         "2027-01-10",
         "2027-01-17",
-        "2027-01-24"
+        "2027-01-24",
+        "2027-02-07"
       ],
       "conditions": [
         "注文5,000円～ 付与上限3,000円相当 要エントリー 対象ストア限定"
@@ -172,16 +169,16 @@
       "partial": 0,
       "bad": 0,
       "campaigns": 5,
-      "stores": 224153,
+      "stores": 224160,
       "categories": 2000,
       "count_warnings": 0,
-      "campaign_dates": 28,
+      "campaign_dates": 29,
       "informational_campaigns": 0,
-      "today_campaigns": 2,
-      "today_campaign_marker_found": true,
+      "today_campaigns": 0,
+      "today_campaign_marker_found": false,
       "bonus_rate_caps": 2,
       "bonus_rate_cap_errors": 0,
-      "elapsed_seconds": 251.5,
+      "elapsed_seconds": 237.9,
       "concurrency": 6,
       "category_audit_issues": 0,
       "multi_rate_conflicts": 0,
