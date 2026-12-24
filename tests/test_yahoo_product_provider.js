@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),p=require('../docs/yahoo_product_provider');
+const h={name:'test',price:30000,priceLabel:{taxable:true},point:{amount:0,lyLimitedBonusAmount:300},shipping:{code:2},condition:'new',inStock:true};
+assert.equal(p.requestUrl('4905524535815','test').searchParams.get('jan_code'),'4905524535815');
+assert.equal(p.requestUrl('商品 A','test').searchParams.get('query'),'商品 A');
+assert.equal(p.normalize({totalResultsAvailable:1,hits:[h]}).offers[0].points,300);
+assert.equal(p.normalize({totalResultsAvailable:1,hits:[{...h,point:{amount:0}}]}).offers[0].points,null);
+assert.equal(p.normalize({totalResultsAvailable:1,hits:[{...h,shipping:{code:3}}]}).offers[0].shipping,null);
+assert.equal(p.normalize({totalResultsAvailable:0,hits:[]}).status,'ok');
+assert.equal(p.normalize({totalResultsAvailable:1,hits:[]}).status,'error');
+assert.equal(p.normalize({}).status,'error');
+(async()=>{assert.equal((await p.search('test','')).status,'not_configured');assert.equal((await p.search('test','test',async()=>({ok:false,status:429}))).status,'error');console.log('Yahoo provider tests PASS');})().catch(e=>{console.error(e);process.exitCode=1;});
