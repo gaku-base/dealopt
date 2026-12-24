@@ -20,7 +20,7 @@ function providerStatus(response){if(!response||response.status!=='ok')return 'u
 function simulate(query,offer,settings={}){
  const base=evaluate(query,offer);if(!base)return null;
  const coupon=money(settings.confirmedCoupon??0),extra=money(settings.confirmedExtraPoints??0);
- const value=settings.pointValue??1;
+ const value=1;
  if(coupon===null||extra===null||coupon>base.price||typeof value!=='number'||!Number.isFinite(value)||value<0||value>1)return null;
  const payable=base.total-coupon,points=base.points+extra;
  if(!Number.isSafeInteger(points)||points>payable)return null;
