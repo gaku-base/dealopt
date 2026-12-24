@@ -1,6 +1,6 @@
 (()=>{
   const STATUS_URL='data/status.json';
-  const WORKFLOW_URL='https://github.com/gaku-base/yahoo-otokubi-calendar/actions/workflows/refresh.yml';
+  const WORKFLOW_URL='https://github.com/gaku-base/dealopt/actions/workflows/refresh.yml';
   const POLL_MS=10000;
   const MAX_WAIT_MS=20*60*1000;
   let pollTimer=null;
