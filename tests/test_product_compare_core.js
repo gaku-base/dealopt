@@ -1,0 +1,10 @@
+const assert=require('assert'),c=require('../docs/product_compare_core.js');
+const q={brand:'SONY',model:'SA-CS9M2'},a={brand:'Sony',model:'SA-CS9M2',condition:'new',stock:'in_stock',price:30000,shipping:500,points:3000,url:'https://example.com/item'};
+assert.equal(c.evaluate(q,a).effective,27500);
+for(const change of [{model:'SA-CS9'},{condition:'used'},{stock:'unknown'},{stock:'out_of_stock'},{shipping:null},{points:null},{points:40000},{price:'30000'},{url:'javascript:alert(1)'}])assert.equal(c.evaluate(q,{...a,...change}),null);
+assert.equal(c.rank(q,[a,{...a,price:29000,points:0}])[0].effective,27500);
+assert.equal(c.providerStatus({status:'error',offers:[]}), 'unavailable');
+assert.equal(c.providerStatus({status:'ok',offers:[]}), 'no_results');
+assert.equal(c.providerStatus({status:'ok',offers:[a]}), 'found');
+assert.equal(c.identityMatch({jan:'1234567890123'},{jan:'1234567890124'}),false);
+console.log('product comparison tests: PASS');
