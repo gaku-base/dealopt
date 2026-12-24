@@ -17,5 +17,20 @@ function evaluate(query,offer){
 }
 function rank(query,offers){return (Array.isArray(offers)?offers:[]).map(o=>evaluate(query,o)).filter(Boolean).sort((a,b)=>a.effective-b.effective||a.total-b.total);}
 function providerStatus(response){if(!response||response.status!=='ok')return 'unavailable';return Array.isArray(response.offers)?(response.offers.length?'found':'no_results'):'unavailable';}
-return {identityMatch,evaluate,rank,providerStatus};
+function simulate(query,offer,settings={}){
+ const base=evaluate(query,offer);if(!base)return null;
+ const coupon=money(settings.confirmedCoupon??0),extra=money(settings.confirmedExtraPoints??0);
+ const value=settings.pointValue??1;
+ if(coupon===null||extra===null||coupon>base.price||typeof value!=='number'||!Number.isFinite(value)||value<0||value>1)return null;
+ const payable=base.total-coupon,points=base.points+extra;
+ if(!Number.isSafeInteger(points)||points>payable)return null;
+ return {...base,coupon,payable,points,pointValue:value,effective:payable-Math.floor(points*value)};
+}
+function compareTiming(today,future){
+ const valid=x=>x&&Number.isSafeInteger(x.effective)&&x.effective>=0;
+ const current=(Array.isArray(today)?today:[]).filter(valid).sort((a,b)=>a.effective-b.effective)[0]||null;
+ const next=(Array.isArray(future)?future:[]).filter(valid).sort((a,b)=>a.effective-b.effective||String(a.date).localeCompare(String(b.date)))[0]||null;
+ return {current,next,savings:current&&next?current.effective-next.effective:null,assumption:'current_price_unchanged'};
+}
+return {identityMatch,evaluate,rank,providerStatus,simulate,compareTiming};
 });
