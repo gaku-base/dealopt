@@ -10,7 +10,7 @@ const money=v=>Number.isSafeInteger(v)&&v>=0?v:null;
 function normalize(payload){
  if(!payload||!Array.isArray(payload.hits)||!Number.isSafeInteger(payload.totalResultsAvailable)||payload.totalResultsAvailable<0)return {status:'error',offers:[]};
  if(!payload.hits.length&&payload.totalResultsAvailable>0)return {status:'error',offers:[]};
- return {status:'ok',total:payload.totalResultsAvailable,offers:payload.hits.filter(h=>h&&typeof h.name==='string').map(h=>({provider:'yahoo',name:h.name,jan:h.janCode||'',brand:h.brand?.name||'',model:'',condition:h.condition,stock:h.inStock===true?'in_stock':h.inStock===false?'out_of_stock':'unknown',price:h.priceLabel?.taxable===true?money(h.price):null,shipping:h.shipping?.code===2?0:null,points:money(h.point?.amount),seller:h.seller?.name||'',sellerId:h.seller?.sellerId||'',url:h.url,image:h.image?.medium||'',identity:'unconfirmed'}))};
+ return {status:'ok',total:payload.totalResultsAvailable,offers:payload.hits.filter(h=>h&&typeof h.name==='string').map(h=>({provider:'yahoo',name:h.name,jan:h.janCode||'',brand:h.brand?.name||'',model:'',condition:h.condition,stock:h.inStock===true?'in_stock':h.inStock===false?'out_of_stock':'unknown',price:h.priceLabel?.taxable===true?money(h.price):null,shipping:h.shipping?.code===2?0:null,points:money(h.point?.lyLimitedBonusAmount),seller:h.seller?.name||'',sellerId:h.seller?.sellerId||'',url:h.url,image:h.image?.medium||'',pointScope:'store_only',identity:'unconfirmed'}))};
 }
 async function search(query,appid,fetcher=fetch){
  if(!appid)return {status:'not_configured',offers:[]};
