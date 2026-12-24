@@ -8,4 +8,4 @@ assert.equal(p.normalize({totalResultsAvailable:1,hits:[{...h,shipping:{code:3}}
 assert.equal(p.normalize({totalResultsAvailable:0,hits:[]}).status,'ok');
 assert.equal(p.normalize({totalResultsAvailable:1,hits:[]}).status,'error');
 assert.equal(p.normalize({}).status,'error');
-(async()=>{assert.equal((await p.search('test','')).status,'not_configured');assert.equal((await p.search('test','test',async()=>({ok:false,status:429}))).status,'error');console.log('Yahoo provider tests PASS');})().catch(e=>{console.error(e);process.exitCode=1;});
+(async()=>{assert.equal((await p.search('test','')).status,'not_configured');assert.equal((await p.search('test','test',async()=>({ok:false,status:429}))).status,'rate_limited');console.log('Yahoo provider tests PASS');})().catch(e=>{console.error(e);process.exitCode=1;});
