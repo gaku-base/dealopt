@@ -11,7 +11,7 @@ function campaignDecision(e,srState,settings={},gross=0,iso=''){
   if(title.includes('5のつく日'))return settings.fiveDayEligible===false?{state:'ineligible',rate:0,reason:'対象支払い方法を使わない',rule}:{state:'eligible',rate:4,reason:'対象支払い方法を使う',rule};
   if(title.includes('ファーストデイ'))return {state:'eligible',rate:num(e.rate)??3,reason:'全員対象',rule};
   if(e.eligibility_rule==='bonus_plus_member'){
-    if(srState==='match')return {state:'eligible',rate:num(e.rate)??0,reason:'BONUS+対象ショップ一致',rule};
+    if(srState==='match'){if(num(e.rate)===null||!Number.isFinite(rule.cap))return {state:'unknown',rate:num(e.rate),reason:'還元率または付与上限が未確認',rule};return {state:'eligible',rate:num(e.rate),reason:'BONUS+対象ショップ一致',rule};}
     if(srState==='not_found')return {state:'ineligible',rate:0,reason:'BONUS+対象ショップ外',rule};
     return {state:'unknown',rate:num(e.rate),reason:'BONUS+対象ショップ判定未確定',rule};
   }
