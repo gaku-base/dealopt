@@ -1,0 +1,34 @@
+name: Yahoo product API connection check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/yahoo-api-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify product search without exposing credentials
+        env:
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request, urllib.parse, urllib.error, json
+          key=os.environ.get('YAHOO_CLIENT_ID')
+          if not key:
+              raise SystemExit('Client ID missing')
+          url='https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch?'+urllib.parse.urlencode({'appid':key,'query':'SA-CS9M2','results':1})
+          try:
+              with urllib.request.urlopen(url,timeout=20) as response:
+                  data=json.load(response)
+          except urllib.error.HTTPError as e:
+              raise SystemExit('API HTTP status: '+str(e.code)) from None
+          except Exception:
+              raise SystemExit('API connection or JSON error') from None
+          if not isinstance(data.get('hits'),list):
+              raise SystemExit('Unexpected response schema')
+          print('API connection successful; returned hits:',len(data['hits']))
+          PY
