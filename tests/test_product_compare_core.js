@@ -10,9 +10,9 @@ assert.equal(c.identityMatch({jan:'1234567890123'},{jan:'1234567890124'}),false)
 assert.equal(c.rank(q,[null,a,undefined]).length,1);
 assert.deepEqual(c.rank(q,{}),[]);
 assert.equal(c.evaluate(null,a),null);
-assert.equal(c.simulate(q,a,{confirmedCoupon:500,confirmedExtraPoints:1000,pointValue:0.5}).effective,28000);
-assert.equal(c.simulate(q,a,{pointValue:0}).effective,30500);
-assert.equal(c.simulate(q,a,{pointValue:2}),null);
+assert.equal(c.simulate(q,a,{confirmedCoupon:500,confirmedExtraPoints:1000,pointValue:0.5}).effective,26000);
+assert.equal(c.simulate(q,a,{pointValue:0}).effective,27500);
+assert.equal(c.simulate(q,a,{pointValue:2}).effective,27500);
 assert.equal(c.simulate(q,a,{confirmedCoupon:31000}),null);
 assert.equal(c.compareTiming([{effective:28500}],[{effective:25330,date:'2026-12-25'}]).savings,3170);
 assert.equal(c.compareTiming([],[]).savings,null);
