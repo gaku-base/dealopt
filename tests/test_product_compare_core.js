@@ -7,4 +7,7 @@ assert.equal(c.providerStatus({status:'error',offers:[]}), 'unavailable');
 assert.equal(c.providerStatus({status:'ok',offers:[]}), 'no_results');
 assert.equal(c.providerStatus({status:'ok',offers:[a]}), 'found');
 assert.equal(c.identityMatch({jan:'1234567890123'},{jan:'1234567890124'}),false);
+assert.equal(c.rank(q,[null,a,undefined]).length,1);
+assert.deepEqual(c.rank(q,{}),[]);
+assert.equal(c.evaluate(null,a),null);
 console.log('product comparison tests: PASS');
