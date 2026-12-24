@@ -3,7 +3,7 @@
 function num(v){const n=Number(v);return Number.isFinite(n)?n:null}
 function pointsFor(rate,amount,cap=Infinity){const r=num(rate),a=num(amount);if(r===null||a===null||r<=0||a<=0)return 0;const p=Math.floor(a*r/100);return Number.isFinite(cap)?Math.min(p,cap):p}
 function conditionMoneyRule(e){const text=(Array.isArray(e?.conditions)?e.conditions:[]).join(' ');const minMatch=text.match(/(?:注文|決済|合計)[^0-9]{0,12}([0-9,]+)\s*円\s*(?:～|〜|以上)/);const capMatch=text.match(/付与上限\s*([0-9,]+)\s*円(?:相当)?/);return {min:minMatch?Number(minMatch[1].replaceAll(',','')):0,cap:capMatch?Number(capMatch[1].replaceAll(',','')):Infinity}}
-function campaignMoneyRule(e,iso){const title=String(e?.title||'');if(title.includes('5のつく日'))return {min:0,cap:iso>='2026-09-05'?2000:1000};if(title.includes('ファーストデイ'))return {min:3000,cap:2000};return conditionMoneyRule(e)}
+function campaignMoneyRule(e,iso){const title=String(e?.title||'');if(title.includes('5のつく日'))return {min:0,cap:iso>='2026-09-05'?2000:1000};if(title.includes('ファーストデイ'))return {min:3000,cap:2000};if(title.includes('ヤフショ感謝デー')){const rule=conditionMoneyRule(e);return {...rule,cap:Math.min(rule.cap,1000)}}return conditionMoneyRule(e)}
 function campaignDecision(e,srState,settings={},gross=0,iso=''){
   if(!e||e.informational)return {state:'ignored',rate:0,reason:'informational'};
   const title=String(e.title||''),rule=campaignMoneyRule(e,iso),amount=Number(gross)||0;
