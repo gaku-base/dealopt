@@ -11,10 +11,12 @@ today=(root/'scripts/today_campaigns.py').read_text(); assert 'DAILYBONUS_URL' i
 scraper=(root/'scripts/scrape_v075.py').read_text(); assert 'collect_today_campaigns' in scraper and 'merge_today_campaigns' in scraper and "'today_source'" in scraper and "'today_campaigns'" in scraper
 fresh=(root/'docs/fresh_campaigns.js').read_text(); assert 'raw.githubusercontent.com/gaku-base/yahoo-otokubi-calendar/main/data/campaigns.json' in fresh and 'selectFresh' in fresh and 'refreshFromMain' in fresh and "source:'main'" in fresh
 mobile=(root/'docs/mobile_badge.js').read_text(); assert 'fresh_campaigns.js?v=099' in mobile and 'data-fresh-campaigns' in mobile
-sw=(root/'docs/sw.js').read_text(); assert "SHELL_CACHE='otokubi-v0910'" in sw and 'daily_point_core.js' in sw and 'fresh_campaigns.js' in sw and "DATA_CACHE='otokubi-data-v1'" in sw
+sw=(root/'docs/sw.js').read_text(); assert "SHELL_CACHE='otokubi-v0910-dealopt'" in sw and 'daily_point_core.js' in sw and 'fresh_campaigns.js' in sw and "DATA_CACHE='otokubi-data-v1'" in sw
 ci=(root/'.github/workflows/ci.yml').read_text(); assert 'node --check docs/fresh_campaigns.js' in ci and 'node tests/test_fresh_campaigns.js' in ci and 'pytest -q' in ci
 pages=(root/'.github/workflows/pages.yml').read_text(); assert 'node --check docs/fresh_campaigns.js' in pages and 'node tests/test_fresh_campaigns.js' in pages and "d.get('version')=='0.8.0'" in pages
 manual=(root/'docs/manual_refresh.js').read_text(); assert 'Authorization' not in manual and 'Bearer ' not in manual and 'ghp_' not in manual
 manifest=json.loads((root/'docs/manifest.webmanifest').read_text()); assert manifest.get('display') in ('standalone','fullscreen','minimal-ui')
 status=json.loads((root/'data/status.json').read_text()); assert status.get('version')=='0.8.0' and status.get('last_attempt_ok') in (True,False)
+assert manifest.get('name')=='DealOpt' and manifest.get('short_name')=='DealOpt'
+assert '<title>DealOpt' in html and 'brandOpt' in html
 print('package integrity: PASS')
