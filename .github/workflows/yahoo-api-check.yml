@@ -17,7 +17,7 @@ jobs:
         run: |
           python - <<'PY'
           import os, urllib.request, urllib.parse, urllib.error, json
-          key=os.environ.get('YAHOO_CLIENT_ID')
+          key=os.environ.get('YAHOO_CLIENT_ID','').strip()
           if not key:
               raise SystemExit('Client ID missing')
           url='https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch?'+urllib.parse.urlencode({'appid':key,'query':'SA-CS9M2','results':1})
@@ -25,6 +25,12 @@ jobs:
               with urllib.request.urlopen(url,timeout=20) as response:
                   data=json.load(response)
           except urllib.error.HTTPError as e:
+              body=e.read(8192)
+              try:
+                  obj=json.loads(body)
+                  print('Error response format: JSON; top-level keys:', ','.join(k for k in ('Error','error','message','code','error_description') if k in obj))
+              except Exception:
+                  print('Error response format: non-JSON')
               raise SystemExit('API HTTP status: '+str(e.code)) from None
           except Exception:
               raise SystemExit('API connection or JSON error') from None
