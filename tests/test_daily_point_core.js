@@ -17,4 +17,5 @@ let cmp=c.compareRows(rows,'points');assert.equal(cmp.baseline,500);assert.equal
 cmp=c.compareRows(rows,'points',{unknownAsZero:true});assert.equal(cmp.baseline,0);assert.equal(cmp.ranked.length,3);assert.equal(cmp.ranked[0].day,3);assert.equal(cmp.ranked[0].comparisonDelta,1000);assert.equal(cmp.ranked[1].comparisonDelta,500);assert.equal(cmp.uncertain.length,1);assert.equal(cmp.unknownAsZero,true);
 
 for(const yahooRank of ['gold','silver']){const missingCap={...thanks,conditions:[]};assert.equal(c.eventPoints(missingCap,match,{yahooRank},50000,45454,'2027-01-11').points,1000);assert.equal(c.eventPoints(missingCap,match,{yahooRank},11000,10000,'2027-01-11').points,yahooRank==='gold'?500:400);}
+for(const rate of [null,undefined,'',' ']){const unknown=ev('追加キャンペーン',rate);assert.equal(c.campaignDecision(unknown,match,{},30000,'2026-12-24').state,'unknown');assert.equal(c.eventPoints(unknown,match,{},30000,27272,'2026-12-24').points,0);}
 console.log('daily point core tests: PASS');
