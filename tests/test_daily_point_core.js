@@ -15,4 +15,6 @@ assert.equal(c.pointsFor(5,32709,5000),1635);assert.equal(c.pointsFor(10,200000,
 const rows=[{day:1,pointExact:true,rateExact:true,addPoints:500,addRate:5},{day:2,pointExact:true,rateExact:true,addPoints:500,addRate:5},{day:3,pointExact:true,rateExact:true,addPoints:1000,addRate:9},{day:4,pointExact:false,rateExact:false,addPoints:0,addRate:0,hasPotential:true}];
 let cmp=c.compareRows(rows,'points');assert.equal(cmp.baseline,500);assert.equal(cmp.ranked.length,1);assert.equal(cmp.ranked[0].day,3);assert.equal(cmp.uncertain.length,1);
 cmp=c.compareRows(rows,'points',{unknownAsZero:true});assert.equal(cmp.baseline,0);assert.equal(cmp.ranked.length,3);assert.equal(cmp.ranked[0].day,3);assert.equal(cmp.ranked[0].comparisonDelta,1000);assert.equal(cmp.ranked[1].comparisonDelta,500);assert.equal(cmp.uncertain.length,1);assert.equal(cmp.unknownAsZero,true);
+
+for(const yahooRank of ['gold','silver']){const missingCap={...thanks,conditions:[]};assert.equal(c.eventPoints(missingCap,match,{yahooRank},50000,45454,'2027-01-11').points,1000);assert.equal(c.eventPoints(missingCap,match,{yahooRank},11000,10000,'2027-01-11').points,yahooRank==='gold'?500:400);}
 console.log('daily point core tests: PASS');
