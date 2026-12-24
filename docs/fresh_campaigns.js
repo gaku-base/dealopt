@@ -13,7 +13,7 @@
   if(document.readyState==='complete')run();else window.addEventListener('load',run,{once:true});
 })(typeof self!=='undefined'?self:this,function(){
 'use strict';
-const RAW_CAMPAIGNS='https://raw.githubusercontent.com/gaku-base/yahoo-otokubi-calendar/main/data/campaigns.json';
+const RAW_CAMPAIGNS='https://raw.githubusercontent.com/gaku-base/dealopt/main/data/campaigns.json';
 function valid(v){return !!(v&&Array.isArray(v.campaigns));}
 function stamp(v){const n=Date.parse(v?.updated_at||'');return Number.isFinite(n)?n:0;}
 function selectFresh(local,remote){
