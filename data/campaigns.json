@@ -5,8 +5,8 @@
   "fallback_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
   "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
   "today_source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
-  "today_marker_found": false,
-  "updated_at": "2026-12-24T19:25:19.689067+09:00",
+  "today_marker_found": true,
+  "updated_at": "2026-12-25T05:43:50.112084+09:00",
   "campaigns": [
     {
       "title": "ボーナスストアPlus 優良ストアでさらに+3%",
@@ -103,14 +103,15 @@
         "2026-12-25"
       ],
       "conditions": [
-        "付与上限2,000円相当 指定支払い方法あり 要エントリー"
+        "要エントリー 指定支払い方法あり 付与上限2,000円相当"
       ],
-      "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
-      "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/5day/",
+      "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
+      "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
       "entry_required": true,
       "target_store_limited": false,
       "eligibility_rule": "all",
-      "rankable": true
+      "rankable": true,
+      "same_day_discovery": true
     },
     {
       "title": "プレミアムな日曜日",
@@ -135,6 +136,26 @@
       "entry_required": true,
       "target_store_limited": true,
       "eligibility_rule": "campaign_target_store",
+      "rankable": true
+    },
+    {
+      "title": "1日開催 ファーストデイ",
+      "rate": 3.0,
+      "rate_label": "+3%",
+      "is_max": false,
+      "is_total": false,
+      "informational": false,
+      "dates": [
+        "2027-01-01"
+      ],
+      "conditions": [
+        "注文3,000円～ 付与上限2,000円相当 要エントリー"
+      ],
+      "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
+      "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
+      "entry_required": true,
+      "target_store_limited": false,
+      "eligibility_rule": "all",
       "rankable": true
     },
     {
@@ -168,22 +189,22 @@
       "ok": 40,
       "partial": 0,
       "bad": 0,
-      "campaigns": 5,
+      "campaigns": 6,
       "stores": 224210,
       "categories": 2000,
       "count_warnings": 0,
-      "campaign_dates": 29,
+      "campaign_dates": 30,
       "informational_campaigns": 0,
-      "today_campaigns": 0,
-      "today_campaign_marker_found": false,
+      "today_campaigns": 1,
+      "today_campaign_marker_found": true,
       "bonus_rate_caps": 2,
       "bonus_rate_cap_errors": 0,
-      "elapsed_seconds": 226.8,
+      "elapsed_seconds": 296.4,
       "concurrency": 6,
       "category_audit_issues": 0,
       "multi_rate_conflicts": 0,
-      "recovered_days": 0,
-      "recovery_attempts": 0
+      "recovered_days": 2,
+      "recovery_attempts": 4
     }
   }
 }

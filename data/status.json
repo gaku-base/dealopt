@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "0.8.0",
-  "last_attempt_at": "2026-12-24T19:25:22.904310+09:00",
+  "last_attempt_at": "2026-12-25T05:43:53.411526+09:00",
   "last_attempt_ok": true,
   "last_attempt_exit_code": 0,
   "message": "更新成功",
@@ -11,23 +11,23 @@
     "ok": 40,
     "partial": 0,
     "bad": 0,
-    "campaigns": 5,
+    "campaigns": 6,
     "stores": 224210,
     "categories": 2000,
     "count_warnings": 0,
-    "campaign_dates": 29,
+    "campaign_dates": 30,
     "informational_campaigns": 0,
-    "today_campaigns": 0,
-    "today_campaign_marker_found": false,
+    "today_campaigns": 1,
+    "today_campaign_marker_found": true,
     "bonus_rate_caps": 2,
     "bonus_rate_cap_errors": 0,
-    "elapsed_seconds": 226.8,
+    "elapsed_seconds": 296.4,
     "concurrency": 6,
     "category_audit_issues": 0,
     "multi_rate_conflicts": 0,
-    "recovered_days": 0,
-    "recovery_attempts": 0
+    "recovered_days": 2,
+    "recovery_attempts": 4
   },
-  "attempt_source_updated_at": "2026-12-24T19:21:33.321713+09:00",
-  "last_good_updated_at": "2026-12-24T19:21:33.321713+09:00"
+  "attempt_source_updated_at": "2026-12-25T05:38:54.044002+09:00",
+  "last_good_updated_at": "2026-12-25T05:38:54.044002+09:00"
 }
