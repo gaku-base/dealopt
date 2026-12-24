@@ -58,4 +58,5 @@ assert.equal(c.searchCatalog(chillCatalog,'ChillCamping STORE')[0].id,0);
 assert.equal(c.shopRate({status:'ok',offers:[[0,5]]},'チルキャンピング',chillCatalog).rate,5);
 assert.equal(c.shopRate({status:'ok',offers:[]},chillUrl,[]).state,'not_found');
 assert.equal(c.shopRate({status:'partial',offers:[]},chillUrl,[]).state,'uncertain');
+const unlistedUrl='https://store.shopping.yahoo.co.jp/unlisted-example/item.html';const unlisted=c.searchCatalog([],unlistedUrl)[0];assert.equal(unlisted.slug,'unlisted-example');assert.equal(unlisted.kind,'url-unverified');assert.equal(unlisted.id,-1);assert.equal(c.guardBonusAbsence(c.shopRate({status:'ok',offers:[]},unlistedUrl,[]),{selected:true}).state,'not_found');assert.equal(c.guardBonusAbsence(c.shopRate({status:'ok',offers:[]},unlistedUrl,[]),{selected:true,stale:true}).state,'uncertain');assert.equal(c.shopRate({status:'partial',offers:[]},unlistedUrl,[]).state,'uncertain');assert.equal(c.slugFromInput('https://example.com/unlisted-example/'),'');assert.equal(c.slugFromInput('https://store.shopping.yahoo.co.jp/%20/'),'');
 console.log('frontend core tests: PASS');
