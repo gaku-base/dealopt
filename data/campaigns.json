@@ -5,8 +5,8 @@
   "fallback_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
   "schedule_source": "https://shopping.yahoo.co.jp/promotion/campaign/guide/",
   "today_source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
-  "today_marker_found": false,
-  "updated_at": "2026-12-31T19:56:52.671215+09:00",
+  "today_marker_found": true,
+  "updated_at": "2027-01-01T06:27:12.413532+09:00",
   "campaigns": [
     {
       "title": "1日開催 ファーストデイ",
@@ -19,14 +19,36 @@
         "2027-01-01"
       ],
       "conditions": [
-        "注文3,000円～ 付与上限2,000円相当 要エントリー"
+        "要エントリー 注文3,000円～ 付与上限2,000円相当"
       ],
-      "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
-      "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/calendar/",
+      "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
+      "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
       "entry_required": true,
       "target_store_limited": false,
       "eligibility_rule": "all",
-      "rankable": true
+      "rankable": true,
+      "same_day_discovery": true
+    },
+    {
+      "title": "本気のZOZO祭",
+      "rate": 8.0,
+      "rate_label": "+8%",
+      "is_max": false,
+      "is_total": false,
+      "informational": false,
+      "dates": [
+        "2027-01-01"
+      ],
+      "conditions": [
+        "要エントリー 対象ストア限定 注文7,000円～ 付与上限1,000円相当"
+      ],
+      "source": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
+      "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/dailybonus/",
+      "entry_required": true,
+      "target_store_limited": true,
+      "eligibility_rule": "campaign_target_store",
+      "rankable": true,
+      "same_day_discovery": true
     },
     {
       "title": "ボーナスストアPlus 優良ストアでさらに+3%",
@@ -176,17 +198,17 @@
       "ok": 36,
       "partial": 0,
       "bad": 0,
-      "campaigns": 6,
+      "campaigns": 7,
       "stores": 191935,
       "categories": 1800,
       "count_warnings": 0,
       "campaign_dates": 24,
       "informational_campaigns": 0,
-      "today_campaigns": 0,
-      "today_campaign_marker_found": false,
+      "today_campaigns": 2,
+      "today_campaign_marker_found": true,
       "bonus_rate_caps": 2,
       "bonus_rate_cap_errors": 0,
-      "elapsed_seconds": 197.1,
+      "elapsed_seconds": 193.1,
       "concurrency": 6,
       "category_audit_issues": 0,
       "multi_rate_conflicts": 0,
