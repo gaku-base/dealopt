@@ -1,0 +1,81 @@
+name: Refresh product prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '16 21,9 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/product-prices.yml']
+permissions:
+  contents: write
+jobs:
+  prices:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read exact product offers
+        env:
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          RAKUTEN_APPLICATION_ID: ${{ secrets.RAKUTEN_APPLICATION_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json, re, datetime, pathlib, urllib.request as http, urllib.parse as url
+          def get(endpoint, params, headers):
+              request = http.Request(endpoint+'?'+url.urlencode(params),headers=headers)
+              with http.urlopen(request, timeout=15) as response:
+                  return json.load(response)
+          def read(site, model, jan):
+              if site == 0:
+                  key = os.getenv('YAHOO_CLIENT_ID','').strip()
+                  if not key: return
+                  data = get('https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch',
+                      dict(appid=key,jan_code=jan,condition='new',in_stock='true',results=30),{})
+                  items = [(a['name'],a['price'],a['url'],a['seller']['name']) for a in data['hits']]
+                  host = 'store.shopping.yahoo.co.jp'
+              else:
+                  app = os.getenv('RAKUTEN_APPLICATION_ID','').strip()
+                  key = os.getenv('RAKUTEN_ACCESS_KEY','').strip()
+                  if not app or not key: return
+                  data = get('https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701',
+                      dict(applicationId=app,keyword=model,hits=30,availability=1,format='json'),
+                      {'accessKey':key,'Referer':'https://gaku-base.github.io/dealopt/'})
+                  items = [(a['itemName'],a['itemPrice'],a['itemUrl'],a['shopName']) for a in (x['Item'] for x in data['Items'])]
+                  host = 'item.rakuten.co.jp'
+              offers = []
+              for name, price, link, shop in items:
+                  parsed = url.urlsplit(link)
+                  if parsed.hostname != host or parsed.scheme != 'https': continue
+                  if not re.search(r'(?<![A-Z0-9])'+re.escape(model)+r'(?![A-Z0-9])',name.upper()): continue
+                  if re.search('中古|セット|ジャンク|展示品|訳あり|アウトレット|レンタル|保証のみ',name): continue
+                  if type(price) is int and price > 0:
+                      offers.append(dict(price=price,shop=shop,url='https://'+host+parsed.path,
+                          time=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+              return min(offers,key=lambda a:a['price'],default=None)
+          records = []
+          for model,jan in [('SA-CS9M2','4548736180956')]:
+              offers = []
+              for site in range(2):
+                  try: result = read(site, model, jan)
+                  except Exception as exc:
+                      print('Provider',site,type(exc).__name__,getattr(exc,'code',''))
+                      result = None
+                  print('Provider',site,'match' if result else 'no price')
+                  offers.append(result)
+              if any(offers): records.append(dict(keys=[model,jan],offers=offers))
+          if not records: raise SystemExit('No offers. Keeping previous snapshot.')
+          path = pathlib.Path('docs/data/product-prices.json')
+          path.parent.mkdir(exist_ok=True,parents=True)
+          path.write_text(json.dumps(dict(items=records),ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Save public price fields
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/data/product-prices.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'data: refresh product prices'
+          git pull --rebase origin main
+          git push origin HEAD:main

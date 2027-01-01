@@ -2,10 +2,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>DealOpt | いつ、どこで買うかを最適化</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="rank.css"><link rel="stylesheet" href="refresh.css"><link rel="stylesheet" href="mobile_badge.css">
-</head><body>
-<header><div><div class="eyebrow">いつ、どこで買うかを最適化。</div><div class="titleRow"><h1>Deal<span class="brandOpt">Opt</span></h1><span class="versionBadge" aria-label="アプリバージョン v0.9.10">v0.9.10</span></div></div><button id="refreshBtn" class="iconbtn" aria-label="表示データを再読み込み">↻</button></header>
+<style>
+.modeCard button[aria-pressed=false]{background:#edf2f7;color:#334b62}
+#productResults>div{display:flex;justify-content:space-between;gap:8px;padding:6px;font-size:14px}
+#productResults>div:first-child,#productOffers strong{color:#006d63;font-size:17px}
+#productOffers small,#productOffers strong{display:block;margin:5px 0}
+#productOffers small{color:#56687b}
+#productOffers input{width:100%;box-sizing:border-box}
+#productOffers button,#example{font:inherit;background:#eef3f8;color:#17435c;padding:6px 10px;border-radius:6px;margin-top:8px}
+#productPanel a{color:#006d63}
+</style></head><body>
+<header><div><div class="eyebrow">いつ、どこで買うかを最適化。</div><div class="titleRow"><h1>Deal<span class="brandOpt">Opt</span></h1><span class="versionBadge" aria-label="アプリバージョン v0.10.0">v0.10.0</span></div></div><button id="refreshBtn" class="iconbtn" aria-label="表示データを再読み込み">↻</button></header>
 <main><section class="card modeCard" aria-label="検索モード"><div class="searchrow"><button type="button" id="shopMode" aria-pressed="true">ショップから探す</button><button type="button" id="productMode" aria-pressed="false">商品から探す</button></div></section>
-<section class="card" id="productPanel" hidden><h2>商品から探す（試作）</h2><label for="productQuery">商品名・型番・JANコード</label><div class="searchrow"><input id="productQuery" placeholder="例：SA-CS9M2"><button type="button" id="productSearch">検索</button></div><p>各サイトの検索結果を開き、同じ商品の価格を入力してください。自動価格取得は未接続です。</p><p id="productSearchStatus" role="status" aria-live="polite">商品名を入力して検索してください。</p><div id="productOffers" hidden></div><h3>実質価格ランキング</h3><div id="productResults" aria-live="polite">価格を入力してください。</div></section>
+<section class="card" id="productPanel" hidden><h2>商品から探す</h2><label for="productQuery">商品名・型番・JANコード</label><div class="searchrow"><input id="productQuery" placeholder="例：SA-CS9M2"><button type="button" id="productSearch">検索</button></div><p id="productSearchStatus" role="status">登録商品の価格を表示します。商品例 <button id="example" type="button">SA-CS9M2</button></p>
+<div id="pricing" hidden><h3>実質価格ランキング</h3><div id="productResults" aria-live="polite"></div>
+<p>販売価格 ＋ 送料 − クーポン − ポイント（1pt＝1円）。未確認の送料・特典は0で計算します。注文画面の付与予定数で調整してください。</p>
+<div id="productOffers" hidden></div>
+<p>価格情報提供 <a href="https://developer.yahoo.co.jp/">Webサービス by Yahoo! JAPAN</a> · <a href="https://webservice.rakuten.co.jp/">Supported by Rakuten Developers</a></p></div></section>
 <div id="shopPanel">
 <section class="card searchCard"><label for="shop">ショップ名 / Yahoo!ストアURL</label><div class="searchrow"><input id="shop" value="" placeholder="例：Joshin / ヤマダ電機 / TP-Link" autocomplete="off" enterkeyhint="search"><button id="searchBtn">検索</button></div><div id="shopSuggestions" class="suggestions" aria-live="polite"></div><div class="amountRow"><label for="purchaseAmount">予定購入金額</label><div class="amountInput"><span>¥</span><input id="purchaseAmount" type="number" min="0" step="100" inputmode="numeric" placeholder="例：30000" aria-describedby="amountHelp calcAssumption"></div><small id="amountHelp">入力すると、カレンダーとTOP3には通常ポイントを含む合計獲得ポイントを表示します。順位は今日以降の日だけで、日によって変わるポイント差を比較します。</small><div class="compareOptions"><label><input id="fiveDayEligible" type="checkbox" checked> 5のつく日は対象の支払い方法を使う</label><label>ヤフショ感謝デー <select id="yahooRank"><option value="unknown">ランク未設定</option><option value="silver">シルバー（+4%）</option><option value="gold">ゴールド（+5%）</option><option value="none">対象外</option></select></label></div><small id="compareHelp">今日より前の日はグレー表示して順位対象外にします。対象可否を確定できない企画は0ptとして計上し、確認済み分との合計で今日以降のTOP3を決めます。</small><small id="calcAssumption"><b>通常ポイント 7% + 日別特典：BONUS+、5のつく日、ファーストデイ、プレミアムな日曜日、当日発表のデイリーボーナス、確認できる追加キャンペーン</b><br>計算前提：過去日は順位対象外 / 未確認条件は0pt / 要エントリー企画はエントリー済 / クーポンは使用しない / 標準税率10%の商品</small></div><div class="refreshPanel"><div class="refreshActions"><button id="manualRefreshBtn" class="manualRefreshBtn" type="button">最新情報を取得</button><div id="refreshMeta" class="refreshMeta" aria-live="polite">取得状況を確認中…</div></div><small class="refreshHelp">Yahoo!公式からBONUS+対象ショップの全日・全カテゴリー、ボーナスカレンダーの予定、さらに「本日のおトク」の当日発表企画をまとめて再取得します。ハッピー24アワーのような不定期企画も当日更新時に反映します。Pages側の配信が遅れている場合はGitHub main上の最新キャンペーンデータを自動照合します。通常は約4〜5分です。安全のためGitHubの更新画面を開くので、「Run workflow」を押して開始してください。戻ると完了を自動確認します。</small></div><div id="dataState" class="muted"></div></section>
 <div class="workspace">
@@ -21,15 +34,126 @@
   </aside>
 </div>
 </div></main>
-<footer>DealOpt v0.9.10 / 非公式ツール / データ元: Yahoo!ショッピング公式ページ</footer>
+<footer>DealOpt v0.10.0 / 非公式ツール / データ元: Yahoo!ショッピング公式ページ</footer>
 <script src="core.js"></script><script src="app.js"></script><script src="daily_point_core.js"></script><script src="rank.js"></script><script src="date_rule.js"></script><script src="manual_refresh.js"></script><script src="calc_assumptions.js"></script><script src="sunday_start.js"></script><script src="mobile_badge.js"></script><script>
 (function(){
-const $=id=>document.getElementById(id),sites=[['Yahoo!ショッピング','https://shopping.yahoo.co.jp/search?p='],['Amazon','https://www.amazon.co.jp/s?k='],['楽天市場','https://search.rakuten.co.jp/search/mall/'],['ビックカメラ','https://www.biccamera.com/bc/category/?q='],['ヨドバシ.com','https://www.yodobashi.com/?word=']];
+const $=id=>document.getElementById(id);
 function mode(product){$('productPanel').hidden=!product;$('shopPanel').hidden=product;$('shopMode').setAttribute('aria-pressed',String(!product));$('productMode').setAttribute('aria-pressed',String(product));}
 $('shopMode').onclick=()=>mode(false);$('productMode').onclick=()=>mode(true);
-const rows=sites.map(([name,url])=>{const box=document.createElement('fieldset');const title=document.createElement('legend');title.textContent=name;box.append(title);const link=document.createElement('a');link.textContent='商品を検索';link.target='_blank';link.rel='noopener noreferrer';box.append(link);const inputs=['販売価格','送料','クーポン','獲得ポイント'].map((label,i)=>{const l=document.createElement('label');l.textContent=label+' ';const input=document.createElement('input');input.type='number';input.min='0';input.step='1';input.inputMode='numeric';input.placeholder=i?'0':'未入力';if(i)input.value='0';input.style.width='100%';input.oninput=calculate;l.append(input);box.append(l);return input;});$('productOffers').append(box);return {name,url,link,inputs};});
-function calculate(){const ranked=rows.flatMap(r=>{const v=r.inputs.map(x=>x.value.trim()===''?NaN:Number(x.value));if(!v.every(x=>Number.isSafeInteger(x)&&x>=0)||v[2]>v[0]||v[3]>v[0]+v[1]-v[2])return [];return [{name:r.name,effective:v[0]+v[1]-v[2]-v[3]}];}).sort((a,b)=>a.effective-b.effective);$('productResults').replaceChildren();if(!ranked.length){$('productResults').textContent='価格を入力してください。';return;}ranked.forEach((r,i)=>{const line=document.createElement('div');line.textContent=(i+1)+'位 '+r.name+'：'+r.effective.toLocaleString('ja-JP')+'円';$('productResults').append(line);});}
-function search(){const q=$('productQuery').value.trim();if(!q){$('productSearchStatus').textContent='商品名・型番・JANコードを入力してください。';return;}rows.forEach(r=>{r.link.href=r.url+encodeURIComponent(q)+(r.name==='楽天市場'?'/':'');r.link.textContent=r.name+'で「'+q+'」を検索（別タブ）';r.inputs[0].value='';r.inputs.slice(1).forEach(x=>x.value='0');});$('productOffers').hidden=false;$('productSearchStatus').textContent='「'+q+'」の検索リンクを5サイト分作成しました。自動価格取得は未接続です。';calculate();}
-$('productSearch').onclick=search;$('productQuery').addEventListener('keydown',e=>{if(e.key==='Enter')search();});mode(false);
+$('example').onclick=()=>{$('productQuery').value='SA-CS9M2';search()};
+
+// Prices are public listings only. Personal rewards stay on this device.
+const stores=[
+ ['Yahoo!ショッピング','https://shopping.yahoo.co.jp/search?p='],
+ ['楽天市場','https://search.rakuten.co.jp/search/mall/'],
+ ['Amazon','https://www.amazon.co.jp/s?k='],
+ ['ビックカメラ','https://www.biccamera.com/bc/category/?q='],
+ ['ヨドバシ.com','https://www.yodobashi.com/?word='],
+ ['Joshin','https://joshinweb.jp/search/?q='],
+ ['ソフマップ','https://www.sofmap.com/search_result.aspx?keyword='],
+ ['Qoo10','https://www.qoo10.jp/s/?keyword=']
+];
+const samples=[
+ [25093,'ヤマダデンキ','https://store.shopping.yahoo.co.jp/yamada-denki/1595348010.html'],
+ [24959,'楽天ビック','https://biccamera.rakuten.co.jp/item/4548736180956/'],
+ null,
+ [25220,'','https://www.biccamera.com/bc/item/15147093/',2522],
+ [25220,'','https://www.yodobashi.com/product/100000001009918668/',2522],
+ [22698,'','https://joshinweb.jp/house/255/4548736180956.html'],
+ [22698,'','https://www.sofmap.com/product_detail.aspx?gid=&sku=102057596'],
+ [25093,'ヤマダ電機','https://www.qoo10.jp/gmkt.inc/Goods/Goods.aspx?goodscode=1207531663']
+];
+const norm=s=>s.normalize('NFKC').toUpperCase().replace(/[‐‑–−ー]/g,'-').replace(/\s+/g,' ').trim();
+const yen=n=>n.toLocaleString('ja-JP')+'円';
+const make=(tag,label='')=>Object.assign(document.createElement(tag),{textContent:label});
+let active='',rows=[],serial=0;
+function save(){
+ try{localStorage.setItem('dealopt.edit:'+active,JSON.stringify(rows.map(r=>r.edited?r.inputs.map(i=>i.value):null)))}catch{}
+}
+function calculate(){
+ const list=[];
+ rows.forEach(r=>{
+  const [p,s,c,t]=r.inputs.map(i=>Number(i.value||0));
+  const valid=[p,s,c,t].every(v=>Number.isSafeInteger(v)&&v>=0)&&p>0&&c<=p&&t<=p+s-c;
+  r.total.textContent=valid?'実質 '+yen(p+s-c-t):r.inputs[0].value?'金額を確認してください':'価格未取得';
+  if(valid)list.push({name:r.name,value:p+s-c-t});
+ });
+ list.sort((a,b)=>a.value-b.value);
+ const out=$('productResults');
+ out.replaceChildren();
+ if(!list.length)out.textContent='比較できる価格がありません。販売価格に「25,093円」のような金額を貼り付けられます。';
+ list.forEach((x,i)=>{
+  const line=make('div');line.append(make('span',(list.findIndex(y=>y.value===x.value)+1)+'位　'+x.name),make('b',yen(x.value)));out.append(line);
+ });
+}
+function fill(r,values,source){
+ r.inputs.forEach((el,i)=>el.value=values[i]??'0');
+ r.note.textContent=source;
+}
+function offer([name,url],i,q,sample,saved){
+ const box=make('fieldset'),link=make('a','商品を検索 ↗'),note=make('small'),total=make('strong');
+ link.href=url+encodeURIComponent(q)+(i===1?'/':'');link.target='_blank';link.rel='noopener noreferrer';
+ box.append(make('legend',name),total,note,link);
+ const r={name,box,link,note,total,edited:false};
+ r.inputs=['販売価格','送料','クーポン','獲得ポイント'].map((label,k)=>{
+  const lab=make('label',label),input=make('input');
+  Object.assign(input,{type:'number',min:'0',step:'1',inputMode:'numeric',placeholder:k?'0':'未取得'});
+  input.oninput=()=>{r.edited=true;note.textContent='手動調整 · この端末に保存';calculate();save()};
+  input.onpaste=e=>{
+   const s=e.clipboardData.getData('text').normalize('NFKC').trim();
+   const m=s.match(/^(?:[¥￥]\s*)?(\d{1,3}(?:,\d{3})+|\d+)\s*(?:円|pt|ポイント)?$/i);
+   if(m){e.preventDefault();input.value=m[1].replaceAll(',','');input.oninput()}
+  };
+  lab.append(input);box.append(lab);return input;
+ });
+ function reset(){
+  r.edited=false;
+  fill(r,r.base,r.source);
+ }
+ r.base=sample?[sample[0],0,0,sample[3]||0]:['',0,0,0];
+ r.source=sample?(sample[1]?sample[1]+' · ':'')+'参考 2027/1/2':'要確認';
+ if(sample){link.href=sample[2];link.textContent='商品ページ ↗'}
+ reset();
+ if(Array.isArray(saved)&&saved.length===4){fill(r,saved,'端末保存 · 手動調整');r.edited=true}
+ const undo=make('button','入力を戻す');undo.type='button';undo.onclick=()=>{reset();calculate();save()};
+ box.append(undo);return r;
+}
+async function search(){
+ const q=$('productQuery').value.trim(),status=$('productSearchStatus');
+ if(!q){status.textContent='商品名・型番・JANコードを入力してください。';return}
+ const current=++serial;
+ const key=norm(q);
+ const known=/^(?:(?:SONY|ソニー)\s*)?SA[- ]?CS9M2$/.test(key)||key==='4548736180956';
+ active=known?'SA-CS9M2':key;
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem('dealopt.edit:'+active))}catch{}
+ rows=stores.map((site,i)=>offer(site,i,q,known?samples[i]:null,saved?.[i]));
+ const panel=$('productOffers');panel.replaceChildren(...rows.map(r=>r.box));panel.hidden=false;
+ $('pricing').hidden=false;calculate();
+ status.textContent='「'+q+'」の登録価格を確認中…';
+ let count=0;
+ try{
+  const res=await fetch('./data/product-prices.json',{cache:'no-store',signal:AbortSignal.timeout(6500)});
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(current!==serial)return;
+  const item=data.items?.find(x=>x.keys.some(k=>norm(k)===active));
+  for(const [i,host] of ['store.shopping.yahoo.co.jp','item.rakuten.co.jp'].entries()){
+   const a=item?.offers?.[i],r=rows[i];
+   if(!a||!Number.isSafeInteger(a.price)||a.price<=0)continue;
+   const url=new URL(a.url),age=Date.now()-Date.parse(a.time);
+   if(url.protocol!=='https:'||url.hostname!==host||!(age>=-300000&&age<86400000))continue;
+   r.base=[a.price,0,0,0];r.source=a.shop+' · '+new Date(a.time).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 取得';
+   r.link.href=url.href;r.link.textContent='商品ページ ↗';
+   if(!r.edited){fill(r,r.base,r.source);count++}
+  }
+ }catch{}
+ if(current!==serial)return;
+ calculate();
+ status.textContent='「'+q+'」 '+(count?count+'店の取得価格を反映。':'')+(known?'参考価格は2027/1/2の記録です。':'登録価格のない店舗は検索リンクから確認してください。')+' 手動調整はこの端末で優先されます。';
+}
+$('productSearch').onclick=search;
+$('productQuery').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)search()});
+mode(false);
 })();
 </script></body></html>
