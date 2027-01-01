@@ -11,11 +11,16 @@
 #productOffers input{width:100%;box-sizing:border-box}
 #productOffers button,#example{font:inherit;background:#eef3f8;color:#17435c;padding:6px 10px;border-radius:6px;margin-top:8px}
 #productPanel a{color:#006d63}
+#productResults small{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:#425a70;font-weight:400}
+#productResults b{white-space:nowrap}
+#productResults>div{align-items:center;border-bottom:1px solid #d5e7e7}
+#productResults>div:last-child{border:0}
+#ypNote{color:#155952;font-weight:600}
 </style></head><body>
-<header><div><div class="eyebrow">いつ、どこで買うかを最適化。</div><div class="titleRow"><h1>Deal<span class="brandOpt">Opt</span></h1><span class="versionBadge" aria-label="アプリバージョン v0.10.1">v0.10.1</span></div></div><button id="refreshBtn" class="iconbtn" aria-label="表示データを再読み込み">↻</button></header>
+<header><div><div class="eyebrow">いつ、どこで買うかを最適化。</div><div class="titleRow"><h1>Deal<span class="brandOpt">Opt</span></h1><span class="versionBadge" aria-label="アプリバージョン v0.10.2">v0.10.2</span></div></div><button id="refreshBtn" class="iconbtn" aria-label="表示データを再読み込み">↻</button></header>
 <main><section class="card modeCard" aria-label="検索モード"><div class="searchrow"><button type="button" id="shopMode" aria-pressed="true">ショップから探す</button><button type="button" id="productMode" aria-pressed="false">商品から探す</button></div></section>
 <section class="card" id="productPanel" hidden><h2>商品から探す</h2><label for="productQuery">商品名・型番・JANコード</label><div class="searchrow"><input id="productQuery" placeholder="例：SA-CS9M2"><button type="button" id="productSearch">検索</button></div><p id="productSearchStatus" role="status">登録商品の価格を表示します。商品例 <button id="example" type="button">SA-CS9M2</button></p>
-<div id="pricing" hidden><h3>実質価格ランキング</h3><div id="productResults" aria-live="polite"></div>
+<div id="pricing" hidden><h3>実質価格ランキング</h3><p id="ypNote"></p><div id="productResults" aria-live="polite"></div>
 <p>販売価格 ＋ 送料 − クーポン − ポイント（1pt＝1円）。未確認の送料・特典は0で計算します。注文画面の付与予定数で調整してください。</p>
 <div id="productOffers" hidden></div>
 <p>価格情報提供 <a href="https://developer.yahoo.co.jp/">Webサービス by Yahoo! JAPAN</a> · <a href="https://webservice.rakuten.co.jp/">Supported by Rakuten Developers</a></p></div></section>
@@ -34,7 +39,7 @@
   </aside>
 </div>
 </div></main>
-<footer>DealOpt v0.10.1 / 非公式ツール / データ元: Yahoo!ショッピング公式ページ</footer>
+<footer>DealOpt v0.10.2 / 非公式ツール / データ元: Yahoo!ショッピング公式ページ</footer>
 <script src="core.js"></script><script src="app.js"></script><script src="daily_point_core.js"></script><script src="rank.js"></script><script src="date_rule.js"></script><script src="manual_refresh.js"></script><script src="calc_assumptions.js"></script><script src="sunday_start.js"></script><script src="mobile_badge.js"></script><script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -52,7 +57,7 @@ const stores=[
  ['Joshin','https://joshinweb.jp/search/?q='],
  ['ソフマップ','https://www.sofmap.com/search_result.aspx?keyword='],
  ['Qoo10','https://www.qoo10.jp/s/?keyword='],
- ['Yahoo!（取得店）','https://shopping.yahoo.co.jp/search?p=']
+ ...['取得店','ベスト電器','コジマ','アバック','Joshin web'].map(s=>['Yahoo!（'+s+'）','https://shopping.yahoo.co.jp/search?p='])
 ];
 const samples=[
  [25093,'ヤマダデンキ','https://store.shopping.yahoo.co.jp/yamada-denki/1595348010.html'],
@@ -62,30 +67,75 @@ const samples=[
  [25220,'','https://www.yodobashi.com/product/100000001009918668/',2522],
  [22698,'','https://joshinweb.jp/house/255/4548736180956.html'],
  [22698,'','https://www.sofmap.com/product_detail.aspx?gid=&sku=102057596'],
- [25093,'ヤマダ電機','https://www.qoo10.jp/gmkt.inc/Goods/Goods.aspx?goodscode=1207531663']
+ [25093,'ヤマダ電機','https://www.qoo10.jp/gmkt.inc/Goods/Goods.aspx?goodscode=1207531663'],null,
+ [25093,'ベスト電器','https://store.shopping.yahoo.co.jp/best-denki/1595348010.html'],
+ [25093,'コジマ','https://store.shopping.yahoo.co.jp/y-kojima/4548736180956.html'],
+ [25093,'アバック','https://store.shopping.yahoo.co.jp/avac/sacs9m2.html'],
+ [25093,'Joshin web','https://store.shopping.yahoo.co.jp/joshin/4548736180956-35-35758.html']
 ];
 const norm=s=>s.normalize('NFKC').toUpperCase().replace(/[‐‑–−ー]/g,'-').replace(/\s+/g,' ').trim();
 const yen=n=>n.toLocaleString('ja-JP')+'円';
 const make=(tag,label='')=>Object.assign(document.createElement(tag),{textContent:label});
 let active='',rows=[],serial=0;
+const jstDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+const shops=['yamada-denki','joshin','best-denki','y-kojima','avac'];
+function imported(){
+ if(active!=='SA-CS9M2')return null;
+ const date=jstDay().replaceAll('-',''),key='dealopt:SA-CS9M2:paypay',h=new URLSearchParams((location.hash||'').slice(1));
+ const value=h.get('yp');
+ const valid=s=>/^\d{8}(-\d{1,5}){5}$/.test(s)&&s.startsWith(date+'-')&&s.split('-').slice(1).every(n=>+n<=25093);
+ let data;
+ try{data=localStorage.getItem(key)}catch{}
+ if(valid(value)){
+  data=value;
+  try{localStorage.setItem(key,data);history.replaceState(null,'',location.pathname+location.search)}catch{}
+ }
+ return valid(data)?data.split('-').slice(1).map(Number):null;
+}
+function updateYahoo(r,ref){
+ const gross=Number(r.inputs[0].value),discount=Number(r.inputs[2].value);
+ if(!r.yahoo||!Number.isSafeInteger(gross)||gross<=0||r.override)return;
+ const shop=new URL(r.link.href).pathname.split('/')[1];
+ const index=shops.indexOf(shop);
+ let points=0,caption='ポイント未確認';
+ if(ref&&index>=0&&gross===25093&&!discount){
+  points=ref[index];caption='Yahoo!表示分（本日・端末保存）';
+ }else if(globalThis.OtokubiDailyPoints&&Number.isInteger(discount)&&discount>=0&&discount<gross){
+  const day=jstDay();
+  const score=globalThis.OtokubiDailyPoints.scoreDay(day,Number(day.slice(-2)),r.link.href,gross-discount);
+  points=score.totalPoints;
+  caption='試算 通常'+score.normalRate+'%＋特典'+score.addPoints.toLocaleString('ja-JP')+'pt'+(score.hasUnknown?'（未確認分を除く）':'');
+ }
+ r.inputs[3].value=String(points);
+ r.basis=caption;
+ r.note.textContent=r.source+' / '+caption;
+}
+function watchCalendar(){
+ if(typeof MutationObserver==='undefined')return;
+ let timer;
+ new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{if(active)calculate()},150)}).observe($('calendar'),{childList:true});
+}
+watchCalendar();
 function save(){
- try{localStorage.setItem('dealopt.edit:'+active,JSON.stringify(rows.map((r,i)=>i!==8&&r.edited?r.inputs.map(i=>i.value):null)))}catch{}
+ try{localStorage.setItem('dealopt.edit:'+active,JSON.stringify(rows.map((r,i)=>i!==8&&r.edited?r.inputs.map((el,k)=>k===3&&r.yahoo&&!r.override?null:el.value):null)))}catch{}
 }
 function calculate(){
- const list=[];
+ const list=[],ref=imported();
+ $('ypNote').textContent=ref?'Yahoo!は本日の検索画面の付与予定数を使用。クーポンは未適用です。':'Yahoo!はカレンダーの通常7%と対象特典で試算。実際の付与予定数を入力すると優先します。';
  rows.forEach(r=>{
   if(r.box.hidden)return;
+  updateYahoo(r,ref);
   const [p,s,c,t]=r.inputs.map(i=>Number(i.value||0));
   const valid=[p,s,c,t].every(v=>Number.isSafeInteger(v)&&v>=0)&&p>0&&c<=p&&t<=p+s-c;
   r.total.textContent=valid?'実質 '+yen(p+s-c-t):r.inputs[0].value?'金額を確認してください':'価格未取得';
-  if(valid)list.push({name:r.name,value:p+s-c-t});
+  if(valid)list.push({name:r.name,value:p+s-c-t,detail:yen(p)+(s?' ＋ 送料'+yen(s):'')+(c?' − '+yen(c)+'引き':'')+' − '+t.toLocaleString('ja-JP')+'pt'+(r.yahoo?' · '+(r.override?'手入力':r.basis||'未確認'):'')});
  });
  list.sort((a,b)=>a.value-b.value);
  const out=$('productResults');
  out.replaceChildren();
  if(!list.length)out.textContent='比較できる価格がありません。販売価格に「25,093円」のような金額を貼り付けられます。';
  list.forEach((x,i)=>{
-  const line=make('div');line.append(make('span',(list.findIndex(y=>y.value===x.value)+1)+'位　'+x.name),make('b',yen(x.value)));out.append(line);
+  const line=make('div');line.append(make('span',(list.findIndex(y=>y.value===x.value)+1)+'位　'+x.name),make('b',yen(x.value)));line.children[0].append(make('small',x.detail));out.append(line);
  });
 }
 function fill(r,values,source){
@@ -96,11 +146,11 @@ function offer([name,url],i,q,sample,saved){
  const box=make('fieldset'),link=make('a','商品を検索 ↗'),note=make('small'),total=make('strong');
  link.href=url+encodeURIComponent(q)+(i===1?'/':'');link.target='_blank';link.rel='noopener noreferrer';
  box.append(make('legend',name),total,note,link);
- const r={name,box,link,note,total,edited:false};
+ const r={name,box,link,note,total,edited:false,yahoo:i===0||i>=8,override:false};
  r.inputs=['販売価格','送料','クーポン','獲得ポイント'].map((label,k)=>{
   const lab=make('label',label),input=make('input');
   Object.assign(input,{type:'number',min:'0',step:'1',inputMode:'numeric',placeholder:k?'0':'未取得'});
-  input.oninput=()=>{r.edited=true;note.textContent=i===8?'手動調整 · 今回のみ':'手動調整 · この端末に保存';calculate();save()};
+  input.oninput=()=>{if(k===3)r.override=input.value!=='';r.edited=true;note.textContent=i===8?'手動調整 · 今回のみ':'手動調整 · この端末に保存';calculate();save()};
   input.onpaste=e=>{
    const s=e.clipboardData.getData('text').normalize('NFKC').trim();
    const m=s.match(/^(?:[¥￥]\s*)?(\d{1,3}(?:,\d{3})+|\d+)\s*(?:円|pt|ポイント)?$/i);
@@ -109,14 +159,14 @@ function offer([name,url],i,q,sample,saved){
   lab.append(input);box.append(lab);return input;
  });
  function reset(){
-  r.edited=false;
+  r.edited=false;r.override=false;
   fill(r,r.base,r.source);
  }
  r.base=sample?[sample[0],0,0,sample[3]||0]:['',0,0,0];
  r.source=sample?(sample[1]?sample[1]+' · ':'')+'参考 2027/1/2':'要確認';
  if(sample){link.href=sample[2];link.textContent='商品ページ ↗'}
  reset();
- if(Array.isArray(saved)&&saved.length===4){fill(r,saved,'端末保存 · 手動調整');r.edited=true}
+ if(Array.isArray(saved)&&saved.length===4){r.override=saved[3]!=null;fill(r,saved,'端末保存 · 手動調整');r.edited=true}
  const undo=make('button','入力を戻す');undo.type='button';undo.onclick=()=>{reset();calculate();save()};
  box.append(undo);return r;
 }
@@ -131,6 +181,7 @@ async function search(){
  try{saved=JSON.parse(localStorage.getItem('dealopt.edit:'+active))}catch{}
  rows=stores.map((site,i)=>offer(site,i,q,known?samples[i]:null,saved?.[i]));
  rows[8].box.hidden=true;
+ if(!known)rows.slice(9).forEach(r=>r.box.hidden=true);
  if(!known){rows[0].name='Yahoo!ショッピング';rows[0].box.children[0].textContent=rows[0].name}
  const panel=$('productOffers');panel.replaceChildren(...rows.map(r=>r.box));panel.hidden=false;
  $('pricing').hidden=false;calculate();
@@ -150,8 +201,9 @@ async function search(){
    if(!a||!Number.isSafeInteger(a.price)||a.price<=0)continue;
    const url=new URL(a.url),age=Date.now()-Date.parse(a.time);
    if(url.protocol!=='https:'||url.hostname!==host||!(age>=-300000&&age<86400000))continue;
-   const separate=known&&i===0&&!url.pathname.startsWith('/yamada-denki/');
-   const r=rows[separate?8:i];
+   const mapped=known&&i===0?[0,12,9,10,11][shops.indexOf(url.pathname.split('/')[1])]:i;
+   const separate=mapped===undefined;
+   const r=rows[mapped??8];
    if(separate){
     r.name='Yahoo!（'+a.shop+'）';
     r.box.children[0].textContent=r.name;r.box.hidden=false;
@@ -168,6 +220,7 @@ async function search(){
 }
 $('productSearch').onclick=search;
 $('productQuery').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)search()});
+if(typeof window!=='undefined')window.addEventListener('focus',()=>{if(active)calculate()});
 const query=new URLSearchParams(location.search).get('product');
 mode(!!query);
 if(query){$('productQuery').value=query;search()}
