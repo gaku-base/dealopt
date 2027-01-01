@@ -12,7 +12,7 @@
 #productOffers button,#example{font:inherit;background:#eef3f8;color:#17435c;padding:6px 10px;border-radius:6px;margin-top:8px}
 #productPanel a{color:#006d63}
 </style></head><body>
-<header><div><div class="eyebrow">いつ、どこで買うかを最適化。</div><div class="titleRow"><h1>Deal<span class="brandOpt">Opt</span></h1><span class="versionBadge" aria-label="アプリバージョン v0.10.0">v0.10.0</span></div></div><button id="refreshBtn" class="iconbtn" aria-label="表示データを再読み込み">↻</button></header>
+<header><div><div class="eyebrow">いつ、どこで買うかを最適化。</div><div class="titleRow"><h1>Deal<span class="brandOpt">Opt</span></h1><span class="versionBadge" aria-label="アプリバージョン v0.10.1">v0.10.1</span></div></div><button id="refreshBtn" class="iconbtn" aria-label="表示データを再読み込み">↻</button></header>
 <main><section class="card modeCard" aria-label="検索モード"><div class="searchrow"><button type="button" id="shopMode" aria-pressed="true">ショップから探す</button><button type="button" id="productMode" aria-pressed="false">商品から探す</button></div></section>
 <section class="card" id="productPanel" hidden><h2>商品から探す</h2><label for="productQuery">商品名・型番・JANコード</label><div class="searchrow"><input id="productQuery" placeholder="例：SA-CS9M2"><button type="button" id="productSearch">検索</button></div><p id="productSearchStatus" role="status">登録商品の価格を表示します。商品例 <button id="example" type="button">SA-CS9M2</button></p>
 <div id="pricing" hidden><h3>実質価格ランキング</h3><div id="productResults" aria-live="polite"></div>
@@ -34,7 +34,7 @@
   </aside>
 </div>
 </div></main>
-<footer>DealOpt v0.10.0 / 非公式ツール / データ元: Yahoo!ショッピング公式ページ</footer>
+<footer>DealOpt v0.10.1 / 非公式ツール / データ元: Yahoo!ショッピング公式ページ</footer>
 <script src="core.js"></script><script src="app.js"></script><script src="daily_point_core.js"></script><script src="rank.js"></script><script src="date_rule.js"></script><script src="manual_refresh.js"></script><script src="calc_assumptions.js"></script><script src="sunday_start.js"></script><script src="mobile_badge.js"></script><script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -44,14 +44,15 @@ $('example').onclick=()=>{$('productQuery').value='SA-CS9M2';search()};
 
 // Prices are public listings only. Personal rewards stay on this device.
 const stores=[
- ['Yahoo!ショッピング','https://shopping.yahoo.co.jp/search?p='],
+ ['Yahoo!（ヤマダデンキ）','https://shopping.yahoo.co.jp/search?p='],
  ['楽天市場','https://search.rakuten.co.jp/search/mall/'],
  ['Amazon','https://www.amazon.co.jp/s?k='],
  ['ビックカメラ','https://www.biccamera.com/bc/category/?q='],
  ['ヨドバシ.com','https://www.yodobashi.com/?word='],
  ['Joshin','https://joshinweb.jp/search/?q='],
  ['ソフマップ','https://www.sofmap.com/search_result.aspx?keyword='],
- ['Qoo10','https://www.qoo10.jp/s/?keyword=']
+ ['Qoo10','https://www.qoo10.jp/s/?keyword='],
+ ['Yahoo!（取得店）','https://shopping.yahoo.co.jp/search?p=']
 ];
 const samples=[
  [25093,'ヤマダデンキ','https://store.shopping.yahoo.co.jp/yamada-denki/1595348010.html'],
@@ -68,11 +69,12 @@ const yen=n=>n.toLocaleString('ja-JP')+'円';
 const make=(tag,label='')=>Object.assign(document.createElement(tag),{textContent:label});
 let active='',rows=[],serial=0;
 function save(){
- try{localStorage.setItem('dealopt.edit:'+active,JSON.stringify(rows.map(r=>r.edited?r.inputs.map(i=>i.value):null)))}catch{}
+ try{localStorage.setItem('dealopt.edit:'+active,JSON.stringify(rows.map((r,i)=>i!==8&&r.edited?r.inputs.map(i=>i.value):null)))}catch{}
 }
 function calculate(){
  const list=[];
  rows.forEach(r=>{
+  if(r.box.hidden)return;
   const [p,s,c,t]=r.inputs.map(i=>Number(i.value||0));
   const valid=[p,s,c,t].every(v=>Number.isSafeInteger(v)&&v>=0)&&p>0&&c<=p&&t<=p+s-c;
   r.total.textContent=valid?'実質 '+yen(p+s-c-t):r.inputs[0].value?'金額を確認してください':'価格未取得';
@@ -98,7 +100,7 @@ function offer([name,url],i,q,sample,saved){
  r.inputs=['販売価格','送料','クーポン','獲得ポイント'].map((label,k)=>{
   const lab=make('label',label),input=make('input');
   Object.assign(input,{type:'number',min:'0',step:'1',inputMode:'numeric',placeholder:k?'0':'未取得'});
-  input.oninput=()=>{r.edited=true;note.textContent='手動調整 · この端末に保存';calculate();save()};
+  input.oninput=()=>{r.edited=true;note.textContent=i===8?'手動調整 · 今回のみ':'手動調整 · この端末に保存';calculate();save()};
   input.onpaste=e=>{
    const s=e.clipboardData.getData('text').normalize('NFKC').trim();
    const m=s.match(/^(?:[¥￥]\s*)?(\d{1,3}(?:,\d{3})+|\d+)\s*(?:円|pt|ポイント)?$/i);
@@ -128,21 +130,33 @@ async function search(){
  let saved;
  try{saved=JSON.parse(localStorage.getItem('dealopt.edit:'+active))}catch{}
  rows=stores.map((site,i)=>offer(site,i,q,known?samples[i]:null,saved?.[i]));
+ rows[8].box.hidden=true;
+ if(!known){rows[0].name='Yahoo!ショッピング';rows[0].box.children[0].textContent=rows[0].name}
  const panel=$('productOffers');panel.replaceChildren(...rows.map(r=>r.box));panel.hidden=false;
  $('pricing').hidden=false;calculate();
  status.textContent='「'+q+'」の登録価格を確認中…';
  let count=0;
  try{
-  const res=await fetch('./data/product-prices.json',{cache:'no-store',signal:AbortSignal.timeout(6500)});
-  if(!res.ok)throw Error();
-  const data=await res.json();
+  const read=async path=>{
+   const res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+   if(!res.ok)throw Error();
+   return res.json();
+  };
+  const data=await read('https://raw.githubusercontent.com/gaku-base/dealopt/main/docs/data/product-prices.json').catch(()=>read('./data/product-prices.json'));
   if(current!==serial)return;
   const item=data.items?.find(x=>x.keys.some(k=>norm(k)===active));
   for(const [i,host] of ['store.shopping.yahoo.co.jp','item.rakuten.co.jp'].entries()){
-   const a=item?.offers?.[i],r=rows[i];
+   const a=item?.offers?.[i];
    if(!a||!Number.isSafeInteger(a.price)||a.price<=0)continue;
    const url=new URL(a.url),age=Date.now()-Date.parse(a.time);
    if(url.protocol!=='https:'||url.hostname!==host||!(age>=-300000&&age<86400000))continue;
+   const separate=known&&i===0&&!url.pathname.startsWith('/yamada-denki/');
+   const r=rows[separate?8:i];
+   if(separate){
+    r.name='Yahoo!（'+a.shop+'）';
+    r.box.children[0].textContent=r.name;r.box.hidden=false;
+    r.edited=false;
+   }
    r.base=[a.price,0,0,0];r.source=a.shop+' · '+new Date(a.time).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 取得';
    r.link.href=url.href;r.link.textContent='商品ページ ↗';
    if(!r.edited){fill(r,r.base,r.source);count++}
@@ -154,6 +168,8 @@ async function search(){
 }
 $('productSearch').onclick=search;
 $('productQuery').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)search()});
-mode(false);
+const query=new URLSearchParams(location.search).get('product');
+mode(!!query);
+if(query){$('productQuery').value=query;search()}
 })();
 </script></body></html>
