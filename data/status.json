@@ -1,18 +1,20 @@
 {
   "schema": 1,
   "version": "0.8.0",
-  "last_attempt_at": "2027-01-01T06:27:15.098315+09:00",
-  "last_attempt_ok": true,
-  "last_attempt_exit_code": 0,
-  "message": "更新成功",
-  "issues": [],
+  "last_attempt_at": "2027-01-01T20:07:25.079780+09:00",
+  "last_attempt_ok": false,
+  "last_attempt_exit_code": 2,
+  "message": "最新更新失敗: Incomplete BONUS+ days: 1",
+  "issues": [
+    "Incomplete BONUS+ days: 1"
+  ],
   "attempt_counts": {
     "days": 36,
-    "ok": 36,
-    "partial": 0,
+    "ok": 35,
+    "partial": 1,
     "bad": 0,
     "campaigns": 7,
-    "stores": 191935,
+    "stores": 192021,
     "categories": 1800,
     "count_warnings": 0,
     "campaign_dates": 24,
@@ -21,13 +23,13 @@
     "today_campaign_marker_found": true,
     "bonus_rate_caps": 2,
     "bonus_rate_cap_errors": 0,
-    "elapsed_seconds": 193.1,
+    "elapsed_seconds": 255.0,
     "concurrency": 6,
     "category_audit_issues": 0,
     "multi_rate_conflicts": 0,
     "recovered_days": 0,
-    "recovery_attempts": 0
+    "recovery_attempts": 2
   },
-  "attempt_source_updated_at": "2027-01-01T06:23:59.741419+09:00",
+  "attempt_source_updated_at": "2027-01-01T20:03:06.643216+09:00",
   "last_good_updated_at": "2027-01-01T06:23:59.741419+09:00"
 }
